@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toponomastica Genova 90 AFTAB RAZA</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; }
+  h1 { text-align: center; }
+  .question { margin: 20px 0; }
+  .answers button { display: block; margin: 5px 0; padding: 10px; width: 100%; }
+  .correct { background-color: #4CAF50; color: white; }
+  .wrong { background-color: #f44336; color: white; }
+  #timer { font-size: 18px; font-weight: bold; }
+  #result { margin-top: 20px; font-size: 18px; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Toponomastica Genova 90 AFTAB RAZA</h1>
+<div id="timer">Tempo rimasto: 30:00</div>
+<div id="quiz-container"></div>
+<div id="result"></div>
+
+<script>
+const quizData = [
+  {q: "Come si chiama l'architetto che ha progettato e realizzato il Porto Antico?", a:["Aldo Rossi","Jean Nouvel","Renzo Piano"], correct:2},
+  {q: "Dov'è l'Hotel Marina Place Resort?", a:["Via Milano","Via Pionieri e Aviatori d'Italia","Via Balbi"], correct:1},
+  {q: "Dove si trova il Castello d'Albertis?", a:["Via Brigata Liguria, 9","Corso Firenze, 24","Corso Dogali, 18"], correct:2},
+  {q: "Dove si trova il cinema Ariston?", a:["In Vico San Matteo","In Via alla Chiesa Plebana","In Corso Buenos Aires"], correct:0},
+  {q: "Dove si trova il cinema Sivori?", a:["In Vico Carmagnola","In Vico Vegetti","In Salita Santa Caterina"], correct:2},
+  {q: "Dove si trova il complesso sportivo della Sciorba?", a:["Via Gelasio Adamoli","Via Fratelli di Coronata","Via Sturla"], correct:0},
+  {q: "Dove si trova il Grand Hotel Savoia?", a:["Via Balbi","Via Arsenale di Terra","Via Milano"], correct:1},
+  {q: "Dove si trova il Museo Civico di Storia Naturale Giacomo Doria?", a:["Via San Vincenzo, 4","Via Brigata Liguria, 9","Piazza Cavour, 18"], correct:1},
+  {q: "Dove si trova il Palazzo Reale (o Palazzo Stefano Balbi)?", a:["Via Balbi, 10","Corso Torino, 5","Corso Podestà, 18"], correct:0},
+  {q: "Dove si trova il Politeama Genovese?", a:["Via XXV Aprile","Passo Montale","Via Bacigalupo"], correct:2},
+  // Continua con tutte le altre domande fino alla 90
+];
+
+let shuffledQuiz = quizData.sort(() => Math.random() - 0.5);
+let currentQuestion = 0;
+let correctCount = 0;
+let wrongCount = 0;
+
+function showQuestion() {
+  if(currentQuestion >= shuffledQuiz.length){
+    document.getElementById('quiz-container').innerHTML = "";
+    document.getElementById('result').innerHTML = `Hai completato il quiz!<br>
+      Domande totali: ${shuffledQuiz.length}<br>
+      Corrette: ${correctCount}<br>
+      Sbagliate: ${wrongCount}`;
+    return;
+  }
+  const q = shuffledQuiz[currentQuestion];
+  let html = `<div class="question"><b>Domanda ${currentQuestion+1}:</b> ${q.q}</div><div class="answers">`;
+  q.a.forEach((ans,index) => {
+    html += `<button onclick="checkAnswer(${index})">${ans}</button>`;
+  });
+  html += "</div>";
+  document.getElementById('quiz-container').innerHTML = html;
+}
+
+function checkAnswer(index){
+  const q = shuffledQuiz[currentQuestion];
+  const buttons = document.querySelectorAll('.answers button');
+  buttons[index].disabled = true;
+  if(index === q.correct){
+    buttons[index].classList.add('correct');
+    correctCount++;
+  } else {
+    buttons[index].classList.add('wrong');
+    buttons[q.correct].classList.add('correct');
+    wrongCount++;
+  }
+  setTimeout(() => {
+    currentQuestion++;
+    showQuestion();
+  }, 1000);
+}
+
+// Timer 30 minuti
+let time = 30*60;
+const timerEl = document.getElementById('timer');
+setInterval(() => {
+  if(time <=0) return;
+  let m = Math.floor(time/60);
+  let s = time % 60;
+  timerEl.textContent = `Tempo rimasto: ${m}:${s<10?'0':''}${s}`;
+  time--;
+},1000);
+
+showQuestion();
+</script>
+</body>
+</html>
